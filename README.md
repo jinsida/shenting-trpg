@@ -158,7 +158,7 @@ COC 是当前参考世界背景，不是核心定位。
 - 地点树有“人当地点 / 回廊成新根”等错位，尚未完全同步；
 - 询问证据门为实验性能力：校验引用存在性，过滤后正文为空时走受控抽取回退；引用校验不等于语义证明，真实 30 条读数见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)；
 - 通信规则仍有历史例外：19 处模块直接调 AI、`character_setup` 的 4 处直接把内容塞进上下文，尚未改完；
-- Windows 优先；CI workflow（`.github/workflows/ci.yml`）已含 `windows-latest` 与 `ubuntu-latest`（Linux），Python 3.12/3.13；**尚无远程运行结果**，不得据此宣称已在 GitHub Actions 实跑；macOS 不在 CI 内；
+- Windows 优先；CI workflow（`.github/workflows/ci.yml`）已含 `windows-latest` 与 `ubuntu-latest`（Linux），Python 3.12/3.13；**已在 GitHub Actions 实跑通过**（2026-12-22，run `51103352923`）；macOS 不在 CI 内；
 - 依赖没有锁版本；生产部署请自行锁定并跑 `pip-audit`；
 - 截图与英文 README 已补；短试玩是 10–15 分钟演示，不是完整模组；暂无 GIF；
 - 公开测试包括冒烟、通信规则、状态读写安全、整段写入、完整参考配置和 30 轮离线演练；完整内部测试链不随包发布。

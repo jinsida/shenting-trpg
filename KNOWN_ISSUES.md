@@ -8,7 +8,7 @@
 - 当前版本：`0.4.0-alpha`；源码运行，不提供 pip 安装包。
 - 最新全量测试：240/240；HYGIENE 通过。
 - `0.4.0-alpha` 未跑新 100 轮；验证口径见第 7 节。
-- CI workflow（`.github/workflows/ci.yml`）已含 `windows-latest` 与 `ubuntu-latest`（Linux）；**尚无远程运行结果**；macOS CI 与依赖锁版本仍缺；生产部署需自行锁定依赖并运行 `pip-audit`。
+- CI workflow（`.github/workflows/ci.yml`）已含 `windows-latest` 与 `ubuntu-latest`（Linux）；**已在 GitHub Actions 实跑通过**（2026-12-22，run `51103352923`）；macOS CI 与依赖锁版本仍缺；生产部署需自行锁定依赖并运行 `pip-audit`。
 
 ## 2. 实验性 / 默认关闭
 
