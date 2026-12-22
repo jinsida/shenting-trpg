@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# : 文本行尾统一为 LF；.bat/.cmd 保留 CRLF；二进制不做转换。
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件不转换行尾
+*.png binary

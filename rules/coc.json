@@ -1,0 +1,73 @@
+{
+  "rule_id": "coc",
+  "rule_name": "克苏鲁的呼唤（COC）",
+  "version": "1.0",
+
+  "_说明": "本文件是规则专属配置：技能列表、检定参数均走配置文件（成长机制未实现，不在此列）；为多规则扩展预留。规则专属工具由规则引擎依据本文件注册，带 coc__ 命名空间前缀。",
+
+  "dice": {
+    "percentile_die": "1d100",
+    "crit_value": 1,
+    "_注释": "大成功=骰出1；极难成功≤技能/5；困难成功≤技能/2；常规成功≤技能值；技能≥50 时仅骰出 100 为失败大，技能<50 时 96-100 均为失败大"
+  },
+
+  "attributes": {
+    "_注释": "属性定义（规则专属字段，主干不感知）：3d6*5 与 (2d6+6)*5 为 COC 标准创卡公式",
+    "STR": {"name": "力量", "formula": "3d6*5"},
+    "CON": {"name": "体质", "formula": "3d6*5"},
+    "SIZ": {"name": "体型", "formula": "(2d6+6)*5"},
+    "DEX": {"name": "敏捷", "formula": "3d6*5"},
+    "APP": {"name": "外貌", "formula": "3d6*5"},
+    "INT": {"name": "智力", "formula": "(2d6+6)*5"},
+    "POW": {"name": "意志", "formula": "3d6*5"},
+    "EDU": {"name": "教育", "formula": "(2d6+6)*5"},
+    "LUK": {"name": "幸运", "formula": "(2d6+6)*5"},
+    "creation": {
+      "_注释": "创卡手动档约束（总点 460/单项上限 90/单项最低 15）；随机与重排档不受此约束",
+      "manual_total": 460,
+      "attr_max": 90,
+      "attr_min": 15
+    }
+  },
+
+  "derived": {
+    "hp_max": "(CON + SIZ) / 10",
+    "san_start": "POW",
+    "san_max": "99",
+    "mp": "POW / 5"
+  },
+
+  "skills": {
+    "_注释": "通用技能默认值表（创卡时未选择的技能取默认值）；现行加点为 free_pool 自由分配（见下）；occupation_pick_count/occupation_skill_value 为旧逻辑兼容回退。",
+    "defaults": {
+      "侦查": 25, "聆听": 20, "图书馆使用": 20, "心理学": 10, "灵感": 5,
+      "潜行": 20, "斗殴": 25, "射击(手枪)": 20, "说服": 10,
+      "话术": 5, "魅惑": 15, "恐吓": 15, "急救": 30,
+      "医学": 1, "神秘学": 5, "奥术知识(克苏鲁神话)": 0,
+      "攀爬": 20, "跳跃": 20, "游泳": 20, "驾驶(汽车)": 20,
+      "闪避": 20, "母语": 50
+    },
+    "_灵感注释": "灵感为技能映射新增（回忆/联想/推断已知信息），COC 官方无此技能，默认值可调",
+    "occupation_pick_count": 4,
+    "occupation_skill_value": 50,
+    "free_pool": {
+      "_注释": "自由分配：总点数池默认 300（可配置）、单项上限 75、禁点技能不可加点；occupation_pick_count/occupation_skill_value 保留为旧逻辑兼容回退",
+      "points": 300,
+      "cap": 75,
+      "no_point_skills": ["奥术知识(克苏鲁神话)"]
+    }
+  },
+
+  "san_check": {
+    "_注释": "理智检定：骰 d100 与当前 SAN 对比；成功/失败扣减用骰子表达式，随交棒给出（缺省回退 default_loss_success/default_loss_fail）",
+    "default_loss_success": "0",
+    "default_loss_fail": "1d6"
+  },
+
+  "difficulty": {
+    "_注释": "难度等级由 AI 依情境选择并随交棒给出，规则引擎唯一判定成败",
+    "levels": ["常规", "困难", "极难"],
+    "hard_factor": 2,
+    "extreme_factor": 5
+  }
+}

@@ -1,0 +1,33 @@
+# NOTICE
+
+深庭（Shenting）  
+Copyright (c) 2026 深庭贡献者（Shenting Contributors）
+
+本仓库以 AGPL-3.0 许可发布（见 `LICENSE`）。以下第三方组件与内容按其自身许可使用，不随本仓库重许可。
+
+## 第三方代码组件
+
+| 组件 | 位置 | 许可 |
+|---|---|---|
+| Vue 3（vendored） | `web/vendor/vue.global.prod.js` | MIT |
+| FastAPI | PyPI 依赖 | MIT |
+| Starlette / uvicorn | PyPI 依赖 | BSD-3-Clause |
+| openai（Python SDK） | PyPI 依赖 | Apache-2.0 |
+| pydantic | PyPI 依赖 | MIT |
+| python-dotenv | PyPI 依赖 | BSD-3-Clause |
+| httpx | PyPI 依赖 | BSD-3-Clause |
+| jsonschema | PyPI 依赖 | MIT |
+
+升级依赖时，以各上游仓库声明为准。
+
+## COC 相关声明
+
+- Call of Cthulhu、COC 是 Chaosium Inc. 的商标。
+- 本项目为**非官方兼容实现**，与 Chaosium Inc. 无从属关系，也未经其认可或背书。
+- `prompts/coc_rules.txt` 是机制摘要，不是规则书原文复制。
+- `rules/coc.json` 是规则配置/事实表（属性公式、技能默认值、检定参数），不含怪物数值与规则书长段文本。
+- 本仓库不使用官方 logo、封面或艺术素材。
+
+## 模型服务
+
+引擎默认对接 OpenAI 兼容接口（示例为 DeepSeek）。模型输出由所用模型与服务方生成；本项目不为其内容主张权利，也不为其准确性背书。
